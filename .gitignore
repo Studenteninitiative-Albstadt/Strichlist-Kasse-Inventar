@@ -1,0 +1,41 @@
+# ---- Environment / secrets ----
+.env
+.env.*
+!.env.example
+*.local
+
+# ---- Python / Django ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+*.sqlite3
+/backend/staticfiles/
+/backend/media/
+/backend/.coverage
+/backend/htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- Node / Vite ----
+node_modules/
+/frontend/dist/
+/frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Docker ----
+/nginx/certs/*
+!/nginx/certs/.gitkeep
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

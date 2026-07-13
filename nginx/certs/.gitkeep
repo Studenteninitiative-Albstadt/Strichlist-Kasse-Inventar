@@ -1,0 +1,2 @@
+# Place TLS certificates here in production (fullchain.pem, privkey.pem).
+# This directory's contents are git-ignored.

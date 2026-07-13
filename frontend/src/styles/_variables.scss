@@ -1,0 +1,38 @@
+// SIA brand palette -> Bootstrap variable overrides.
+// Declared without !default so they win over Bootstrap's own defaults.
+// (Imported AFTER bootstrap/scss/functions and BEFORE the rest of Bootstrap.)
+//
+// Corporate Design (see frontend/README.md):
+//   Akzent  #CB2957 · Schwarz/Weiß · Grau #EEEEEE / #DDDDDD · Schrift Inter
+
+$primary: #cb2957;
+$dark: #000000;
+$black: #000000;
+$white: #ffffff;
+
+// Brand grays
+$gray-200: #eeeeee;
+$gray-300: #dddddd;
+
+$body-bg: #f7f7f8; // app surface — cards stay white
+$body-color: #111111;
+
+$link-color: $primary;
+$border-radius: 0.5rem;
+$enable-shadows: true;
+
+// Flat card headers in both color schemes (replaces the old per-template
+// `bg-white` classes, which would break in dark mode).
+$card-cap-bg: transparent;
+
+// Typography: Inter (self-hosted via @fontsource — CSP-safe, offline-safe).
+$font-family-sans-serif:
+  "Inter Variable",
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  Roboto,
+  "Helvetica Neue",
+  Arial,
+  sans-serif;
+$headings-font-weight: 650;

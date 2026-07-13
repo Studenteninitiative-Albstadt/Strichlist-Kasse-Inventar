@@ -1,0 +1,21 @@
+# Dev overrides — auto-merged by `docker compose up`.
+# Bind-mounts for hot reload, dev servers, exposed ports.
+
+services:
+  backend:
+    command: python manage.py runserver 0.0.0.0:8000
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+    volumes:
+      - ./backend:/app
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    command: npm run dev -- --host 0.0.0.0 --port 5173
+    volumes:
+      - ./frontend:/app
+      # Keep the image's node_modules (don't shadow with host) — anonymous volume:
+      - /app/node_modules
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"

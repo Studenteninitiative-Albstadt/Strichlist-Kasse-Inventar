@@ -1,0 +1,9 @@
+// Design-system entry point.
+// Order matters: Bootstrap functions -> our variable overrides -> Bootstrap -> our theme.
+// NB: the Inter font (@fontsource-variable/inter) is imported in main.ts — it is
+// a plain CSS package, which Vite resolves natively but Sass' @import does not.
+
+@import "bootstrap/scss/functions";
+@import "variables";
+@import "bootstrap/scss/bootstrap";
+@import "theme";

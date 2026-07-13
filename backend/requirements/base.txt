@@ -1,0 +1,13 @@
+# Core runtime dependencies (shared by dev and prod).
+Django==5.2.*
+djangorestframework==3.16.*
+django-environ==0.12.*
+psycopg[binary]==3.2.*
+django-otp==1.6.*
+qrcode[pil]==8.*
+argon2-cffi==23.*
+drf-spectacular==0.28.*
+pdfplumber==0.11.*
+# Invoice-scan OCR fallback (needs the tesseract binary — see backend/Dockerfile)
+pytesseract==0.3.*
+pypdfium2==4.*

@@ -1,0 +1,303 @@
+// Brand tokens + app-specific surfaces beyond Bootstrap.
+// Imported AFTER bootstrap so $primary etc. are in scope.
+//
+// Rule of thumb for buttons (keep the app consistent):
+//   btn-primary            -> the ONE main action of a card/page
+//   btn-outline-secondary  -> secondary / neutral actions
+//   btn-outline-danger     -> destructive actions (Storno, Entfernen)
+//   btn-link               -> inline tertiary actions
+
+:root {
+  --sia-accent: #{$primary};
+  --sia-accent-soft: #{rgba($primary, 0.12)};
+  --sia-dark: #000000;
+  --sia-gray-100: #eeeeee;
+  --sia-gray-200: #dddddd;
+}
+
+// --- Brand utilities ---------------------------------------------------------
+
+.badge-sia {
+  background-color: var(--sia-accent);
+  color: #fff;
+}
+
+.text-sia {
+  color: var(--sia-accent) !important;
+}
+
+.bg-sia-soft {
+  background-color: var(--sia-accent-soft);
+}
+
+// --- App chrome ----------------------------------------------------------------
+
+// Black navbar with the brand accent as a thin signature line.
+.sia-navbar {
+  background-color: var(--sia-dark) !important;
+  border-bottom: 2px solid var(--sia-accent) !important;
+
+  .nav-link.router-link-active {
+    color: #fff;
+    box-shadow: inset 0 -2px 0 var(--sia-accent);
+  }
+}
+
+// Dark authentication surface (login): white logos sit on black.
+.auth-surface {
+  min-height: 100vh;
+  background: var(--sia-dark);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 24rem;
+}
+
+// Logo sizing by context.
+.sia-logo--login {
+  max-width: 180px;
+  height: auto;
+}
+
+.sia-logo--navbar {
+  height: 30px;
+  width: auto;
+}
+
+// --- POS tiles (single source of truth — no per-view copies) --------------------
+
+.sia-tile {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  background: var(--bs-card-bg);
+  color: var(--bs-body-color);
+  transition: border-color 0.1s ease-in-out, background-color 0.1s ease-in-out;
+
+  &:hover {
+    border-color: var(--sia-accent);
+  }
+
+  &:active {
+    background: var(--sia-accent-soft);
+    border-color: var(--sia-accent);
+  }
+}
+
+// --- Member tally: big touch-friendly stroke buttons ----------------------------
+
+.sia-stroke-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  background: var(--bs-card-bg);
+  color: var(--bs-body-color);
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.1s ease-in-out, background-color 0.1s ease-in-out;
+
+  .sia-stroke-btn__price {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--sia-accent);
+    min-width: 2.6rem;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--sia-accent);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--sia-accent-soft);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+// --- Admin: many tabs -> horizontal scroll instead of wrapping on mobile --------
+
+.sia-admin-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  .nav-link {
+    white-space: nowrap;
+  }
+}
+
+// --- Brand micro-details ----------------------------------------------------------
+
+// Text selection + keyboard focus carry the accent.
+::selection {
+  background: var(--sia-accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sia-accent);
+  outline-offset: 2px;
+}
+
+// --- Startup splash (while the session hydrates) -----------------------------------
+
+.sia-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--sia-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.sia-splash .sia-logo--login {
+  max-width: 160px;
+}
+
+.sia-splash__bar {
+  width: 10rem;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+
+  span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: var(--sia-accent);
+    border-radius: 2px;
+    animation: sia-splash-slide 1s ease-in-out infinite;
+  }
+}
+
+@keyframes sia-splash-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.sia-splash-leave-active {
+  transition: opacity 0.25s ease-out;
+}
+.sia-splash-leave-to {
+  opacity: 0;
+}
+
+// --- Dashboard KPI cards + hand-rolled bar chart -----------------------------------
+
+.sia-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  background: var(--bs-card-bg);
+  border: 1px solid var(--bs-border-color);
+  border-left: 4px solid var(--sia-accent);
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  height: 100%;
+}
+
+.sia-kpi__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--bs-secondary-color);
+}
+
+.sia-kpi__value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sia-kpi__hint {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+}
+
+.sia-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  height: 11rem;
+}
+
+.sia-chart__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.sia-chart__value {
+  font-size: 0.62rem;
+  color: var(--bs-secondary-color);
+  white-space: nowrap;
+}
+
+.sia-chart__bar {
+  width: 70%;
+  min-height: 2px;
+  background: linear-gradient(180deg, var(--sia-accent), #a11f45);
+  border-radius: 0.25rem 0.25rem 0 0;
+  transition: height 0.4s ease-out;
+}
+
+// Second series (e.g. Strichliste neben Bar) — neutral, theme-aware.
+.sia-chart__bar--muted {
+  background: var(--bs-secondary-color);
+}
+
+.sia-chart__label {
+  font-size: 0.7rem;
+  color: var(--bs-secondary-color);
+}
+
+// --- Minimal modal (hand-rolled, no bootstrap.js state coupling) -----------------
+
+.sia-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.sia-modal {
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  border-radius: 0.5rem;
+  width: 100%;
+  max-width: 26rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.3);
+}

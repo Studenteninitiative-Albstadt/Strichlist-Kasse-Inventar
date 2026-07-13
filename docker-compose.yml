@@ -1,0 +1,50 @@
+# Base compose file (shared by dev and prod).
+# Dev:  `docker compose up`                          -> auto-merges docker-compose.override.yml
+# Prod: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up`
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sia}
+      POSTGRES_USER: ${POSTGRES_USER:-sia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-prod}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sia} -d ${POSTGRES_DB:-sia}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      # Uploaded media (invoice PDFs, product images) must survive rebuilds.
+      - media_volume:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health/').status==200 else 1)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  media_volume:
